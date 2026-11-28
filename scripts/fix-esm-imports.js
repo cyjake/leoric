@@ -86,7 +86,7 @@ fs.writeFileSync(esmEntry, esmEntryContent.replace(commonJSInteropRe, ''));
 
 // Native import() resolves URLs even when the consuming bundler provides a require shim.
 fs.copyFileSync(
-  path.join(__dirname, '../src/utils/import_file.mjs'),
+  path.join(__dirname, '../src/utils/import_file.esm.mjs'),
   path.join(distDir, 'utils/import_file.js'),
 );
 
