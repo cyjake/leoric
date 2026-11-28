@@ -55,7 +55,8 @@ lowers its dynamic imports to `require()`.
 
 1. Adds `.js` or `/index.js` to relative module specifiers.
 2. Removes the CommonJS compatibility assignment from the ESM entry.
-3. Writes `dist/package.json` with `{ "type": "module" }`.
+3. Installs the native ESM file loader for models and migrations.
+4. Writes `dist/package.json` with `{ "type": "module" }`.
 
 The post-build rewriting is an implementation compromise. A future cleanup can
 move source imports to explicit `.js` specifiers and use a NodeNext-compatible
@@ -66,7 +67,7 @@ build, eliminating regex-based source rewriting.
 - `require('leoric')` resolves to `lib/index.js` and remains the Realm class.
 - `import 'leoric'` resolves to `dist/index.js` with default and named exports.
 - Browser-aware bundlers resolve to `dist/browser.js`.
-- The minimum supported runtime remains Node 18.
+- Node CI covers Node 18, 20, 22, 24, and 26 on Ubuntu and tests the ESM package on Windows with Node 26.
 
 Loading both conditions in the same process creates separate CommonJS and ESM
 module instances. Consumers should use one module system consistently when
@@ -80,8 +81,8 @@ identity or `instanceof` checks cross package boundaries.
 2. Bare package require selects the CommonJS condition.
 3. The ESM entry loads model and migration directories and completes a SQLite
    connect, sync, migration, insert, and query cycle.
-4. A browser-targeted esbuild bundle selects `dist/browser.js`, not the Node
-   ESM entry.
+4. A bundled Node ESM server loads models and migrations from a path containing `#`.
+5. A browser-targeted esbuild bundle uses the playground shims and generates SQL.
 
 The regular unit and integration suites continue to exercise the CommonJS
 build and all supported database dialects.

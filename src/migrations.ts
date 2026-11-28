@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import { promises as fs } from 'fs';
 import path from 'path';
-import { pathToFileURL } from 'url';
+import importFile from './utils/import_file';
 import AbstractDriver from './drivers/abstract';
 import DataTypesModule from './data_types';
 
@@ -34,12 +34,7 @@ async function loadTasks(dir: string): Promise<string[]> {
 }
 
 async function loadMigration(dir: string, name: string): Promise<Migration> {
-  const filePath = path.join(dir, name);
-  // TypeScript lowers import() to require() in the CommonJS build, which
-  // expects a filesystem path. Native ESM needs a file URL on Windows.
-  /* istanbul ignore next */
-  const specifier = typeof require === 'undefined' ? pathToFileURL(filePath).href : filePath;
-  const mod = await import(specifier);
+  const mod = await importFile(path.join(dir, name));
   /* istanbul ignore next */
   return { ...(mod.default ?? mod), name };
 }
