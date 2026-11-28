@@ -1,5 +1,6 @@
 import fs from 'fs/promises';
 import path from 'path';
+import importFile from '../utils/import_file';
 
 import { findDriver, AbstractDriver } from '../drivers';
 import { isBone } from '../utils';
@@ -21,7 +22,7 @@ async function findModels(dir: string): Promise<Array<typeof AbstractBone>> {
   for (const entry of entries) {
     const extname = path.extname(entry.name);
     if (entry.isFile() && ['.js', '.mjs', '.ts'].includes(extname)) {
-      const mod = await import(path.join(dir, entry.name));
+      const mod = await importFile(path.join(dir, entry.name));
       /* istanbul ignore next */
       const model = mod.default ?? mod;
       if (isBone(model)) models.push(model);

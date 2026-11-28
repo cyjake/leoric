@@ -35,7 +35,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [18.x, 20.x, 22.x, 24.x]
+        node-version: [18.x, 20.x, 22.x, 24.x, 26.x]
 
     steps:
     - uses: actions/checkout@v7
@@ -71,3 +71,13 @@ jobs:
       run: |
         npm run test:esm
         npm pack --dry-run
+
+  windows-esm:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 26.x
+    - run: npm install
+    - run: npm run test:esm
