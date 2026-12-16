@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.16.1 (2026-12-16)
+
+## What's Changed
+* fix: harden Node ESM package resolution by @yicai-dev in https://github.com/cyjake/leoric/pull/507
+
+
+**Full Changelog**: https://github.com/cyjake/leoric/compare/v2.16.0...v2.16.1
+
 ## 2.16.0 (2026-08-18)
 
 ## What's Changed
