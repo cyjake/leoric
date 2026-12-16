@@ -15,6 +15,7 @@
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
+      "browser": "./dist/browser.js",
       "import": "./dist/index.js",
       "require": "./lib/index.js"
     }
@@ -41,13 +42,13 @@
     "benchmark": "npm run benchmark:model-compilation",
     "benchmark:proxy": "tsc && node --expose-gc benchmarks/proxy-class-fields.js",
     "benchmark:model-compilation": "tsc && node --expose-gc benchmarks/model-compilation.js",
-    "prepack:browser": "rm -rf dist && tsc -p tsconfig.esm.json && node scripts/fix-esm-imports.js",
+    "prepack:browser": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.esm.json && node scripts/fix-esm-imports.js",
     "prepublishOnly": "npm run prepack && npm run test:esm",
     "pretest": "tsc && ./test/prepare.sh",
     "test": "./test/start.sh",
     "test:local": "./test/start.sh",
     "test:unit": "./test/start.sh unit",
-    "test:esm": "npm run prepack:browser && node test/esm-entry.test.mjs",
+    "test:esm": "npm run prepack && npm run prepack:browser && node test/esm-entry.test.mjs",
     "test:integration": "./test/start.sh integration",
     "test:mysql": "./test/start.sh test/integration/mysql.test.js",
     "test:mysql2": "./test/start.sh test/integration/mysql2.test.js",
@@ -153,7 +154,7 @@
     "husky": "^8.0.3",
     "jsdoc": "^4.0.2",
     "lint-staged": "^13.2.2",
-    "mocha": "^10.2.0",
+    "mocha": "^11.8.0",
     "mysql": "^2.17.1",
     "mysql2": "^3.15.2",
     "nyc": "^15.1.0",

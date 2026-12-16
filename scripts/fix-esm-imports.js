@@ -84,6 +84,12 @@ if (!commonJSInteropRe.test(esmEntryContent)) {
 }
 fs.writeFileSync(esmEntry, esmEntryContent.replace(commonJSInteropRe, ''));
 
+// Native import() resolves URLs even when the consuming bundler provides a require shim.
+fs.copyFileSync(
+  path.join(__dirname, '../src/utils/import_file.esm.mjs'),
+  path.join(distDir, 'utils/import_file.js'),
+);
+
 // Write dist/package.json to mark the directory as ESM
 fs.writeFileSync(path.join(distDir, 'package.json'), JSON.stringify({ type: 'module' }, null, 2) + '\n');
 

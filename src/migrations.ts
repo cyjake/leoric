@@ -1,6 +1,7 @@
 import dayjs from 'dayjs';
 import { promises as fs } from 'fs';
 import path from 'path';
+import importFile from './utils/import_file';
 import AbstractDriver from './drivers/abstract';
 import DataTypesModule from './data_types';
 
@@ -33,7 +34,7 @@ async function loadTasks(dir: string): Promise<string[]> {
 }
 
 async function loadMigration(dir: string, name: string): Promise<Migration> {
-  const mod = await import(path.join(dir, name));
+  const mod = await importFile(path.join(dir, name));
   /* istanbul ignore next */
   return { ...(mod.default ?? mod), name };
 }
